@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Школьная Стенгазета</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <div class="logo">
+        <img
+          src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQMMh5QzyFwYd1wiZ_ZCRWeX8NWyWYo3s8V6Q&s"
+          alt=""
+          class="logotype"
+        />
+        <span>Школьный Вестник</span>
+      </div>
+      <button id="admin-btn" class="btn-secondary">
+        <i class="fa-solid fa-lock"></i> Админ
+      </button>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-content">
+        <h1>
+          Узнай, чем живет <br />
+          наша школа!
+        </h1>
+        <p>Самые свежие новости, события и достижения в одном месте.</p>
+        <a href="#news-feed" class="btn-primary">Читать новости</a>
+      </div>
+    </section>
+
+    <!-- Filter Section -->
+    <section class="filters-container" id="news-feed">
+      <div class="filter-group">
+        <label><i class="fa-solid fa-calendar"></i> Дата</label>
+        <select id="filter-date">
+          <option value="newest">Сначала новые</option>
+          <option value="oldest">Сначала старые</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label><i class="fa-solid fa-layer-group"></i> Тема</label>
+        <select id="filter-topic">
+          <option value="all">Все новости</option>
+          <option value="sport">Спорт</option>
+          <option value="science">Наука</option>
+          <option value="events">Мероприятия</option>
+          <option value="art">Творчество</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label><i class="fa-solid fa-users"></i> Класс</label>
+        <select id="filter-class">
+          <option value="all">Все классы</option>
+          <option value="1-4">1-4 классы</option>
+          <option value="5-8">5-8 классы</option>
+          <option value="9-11">9-11 классы</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- News Grid -->
+    <main class="news-grid" id="news-container">
+      <!-- News items will be injected here by JS -->
+    </main>
+
+    <!-- Admin Modal -->
+    <div id="admin-modal" class="modal hidden">
+      <div class="modal-content glass-panel">
+        <span class="close-modal">&times;</span>
+        <h2><i class="fa-solid fa-pen-nib"></i> Панель Администратора</h2>
+
+        <form id="add-news-form">
+          <div class="form-group">
+            <label>Заголовок</label>
+            <input
+              type="text"
+              id="news-title"
+              required
+              placeholder="Введите заголовок"
+            />
+          </div>
+          <div class="form-group">
+            <label>Категория</label>
+            <select id="news-topic">
+              <option value="sport">Спорт</option>
+              <option value="science">Наука</option>
+              <option value="events">Мероприятия</option>
+              <option value="art">Творчество</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Класс</label>
+            <select id="news-class">
+              <option value="all">Все классы</option>
+              <option value="1-4">1-4 классы</option>
+              <option value="5-8">5-8 классы</option>
+              <option value="9-11">9-11 классы</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Текст новости</label>
+            <textarea
+              id="news-content"
+              rows="4"
+              required
+              placeholder="Опишите событие..."
+            ></textarea>
+          </div>
+          <div class="form-group">
+            <label>Изображение (URL)</label>
+            <input
+              type="url"
+              id="news-image"
+              placeholder="https://example.com/image.jpg"
+            />
+          </div>
+          <button type="submit" class="btn-primary">Добавить новость</button>
+        </form>
+
+        <div class="admin-news-list">
+          <h3>Управление новостями</h3>
+          <ul id="admin-news-list-ul">
+            <!-- List for deletion -->
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <p>&copy; 2026 Школьный Вестник. Все права защищены.</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
